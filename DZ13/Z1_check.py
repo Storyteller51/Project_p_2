@@ -1,19 +1,36 @@
-from Z2 import *
+
+from Z1 import *
 if __name__ == "__main__":
-    hub = SmartHomeHub()
-    
-    light = SmartLight("Лавовая лампа", brightness=40)
-    thermostat = SmartThermostat("Термостат зала", target_temp=21.5)
-    lock = SmartLock("Замочек к сердечку")
-    
-    for d in (light, thermostat, lock):
-        hub.add_device(d)
-    
-    hub.turn_all_on()
-    hub.report()
-    
-    light.set_brightness(20)
-    thermostat.target_temp = 10.0
-    
-    hub.turn_all_off()
-    hub.report()
+    acc = BankAccount("Иван", 1000)
+    print(acc)
+    acc.deposit(500)
+    acc.withdraw(200)
+    print("После операций:", acc.balance)
+
+    try:
+        acc.balance = 1_000_000
+    except AttributeError as e:
+        print( e)
+    print( acc.balance)
+
+    acc.__balance = 1
+    print( acc.__balance)
+    print( acc.balance)  
+
+
+    sav = SavingsAccount("Мария", 10000, interest_rate=0.05)
+    print("До:", sav.balance)
+    sav.apply_interest()
+    print("После:", sav.balance)  # 10500.0
+
+    cred = CreditAccount("Пётр", 1000, credit_limit=5000)
+    print(cred.balance, "Доступный лимит:", cred.credit_limit)
+
+    cred.withdraw(3000)   
+    print(cred.balance)
+
+    cred.withdraw(80000)   
+    print(cred.balance)
+
+    acc.deposit(-50)
+    print(sav.balance)
