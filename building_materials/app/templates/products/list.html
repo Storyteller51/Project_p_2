@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Товары — СтройМатериалы{% endblock %}
+
+{% block content %}
+<h1>Каталог товаров</h1>
+
+<div class="product-grid">
+    {% for product in products %}
+        <div class="product-card">
+            <h2>
+                <a href="{{ url_for('products.product_detail', id=product.id) }}">
+                    {{ product.name }}
+                </a>
+            </h2>
+            <p class="category">{{ product.category }}</p>
+            <p class="price">{{ "%.2f"|format(product.price) }} BYN</p>
+            <p class="stock">На складе: {{ product.stock }} шт.</p>
+        </div>
+    {% else %}
+        <p>Товаров пока нет. <a href="{{ url_for('products.product_create') }}">Добавьте первый</a>.</p>
+    {% endfor %}
+</div>
+
+{% if pagination.pages > 1 %}
+<nav class="pagination">
+    {% if pagination.has_prev %}
+        <a href="{{ url_for('products.list_products', page=pagination.prev_num) }}">← Назад</a>
+    {% endif %}
+    <span>Страница {{ pagination.page }} из {{ pagination.pages }}</span>
+    {% if pagination.has_next %}
+        <a href="{{ url_for('products.list_products', page=pagination.next_num) }}">Вперёд →</a>
+    {% endif %}
+</nav>
+{% endif %}
+{% endblock %}

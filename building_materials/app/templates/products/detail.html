@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }} — СтройМатериалы{% endblock %}
+
+{% block content %}
+<h1>{{ product.name }}</h1>
+<p><strong>Категория:</strong> {{ product.category }}</p>
+<p><strong>Цена:</strong> {{ "%.2f"|format(product.price) }} BYN</p>
+<p><strong>Остаток:</strong> {{ product.stock }} шт.</p>
+<p><strong>Описание:</strong> {{ product.description or "—" }}</p>
+
+<div class="actions">
+    <a href="{{ url_for('products.product_edit', id=product.id) }}" class="btn">Редактировать</a>
+
+    <form action="{{ url_for('products.product_delete', id=product.id) }}" method="POST"
+          onsubmit="return confirm('Удалить товар «{{ product.name }}»?');">
+        <button type="submit" class="btn btn-danger">Удалить</button>
+    </form>
+</div>
+
+<p><a href="{{ url_for('products.list_products') }}">← Назад к каталогу</a></p>
+{% endblock %}

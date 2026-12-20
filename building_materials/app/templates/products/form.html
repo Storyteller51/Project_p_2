@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} — СтройМатериалы{% endblock %}
+
+{% block content %}
+<h1>{{ title }}</h1>
+
+<form method="POST" action="">
+  
+
+    <div class="field">
+        {{ form.name.label }}
+        {{ form.name() }}
+        {% for error in form.name.errors %}
+            <span class="error">{{ error }}</span>
+        {% endfor %}
+    </div>
+
+    <div class="field">
+        {{ form.category.label }}
+        {{ form.category() }}
+        {% for error in form.category.errors %}
+            <span class="error">{{ error }}</span>
+        {% endfor %}
+    </div>
+
+    <div class="field">
+        {{ form.price.label }}
+        {{ form.price() }}
+        {% for error in form.price.errors %}
+            <span class="error">{{ error }}</span>
+        {% endfor %}
+    </div>
+
+    <div class="field">
+        {{ form.stock.label }}
+        {{ form.stock() }}
+        {% for error in form.stock.errors %}
+            <span class="error">{{ error }}</span>
+        {% endfor %}
+    </div>
+
+    <div class="field">
+        {{ form.description.label }}
+        {{ form.description(rows=4) }}
+        {% for error in form.description.errors %}
+            <span class="error">{{ error }}</span>
+        {% endfor %}
+    </div>
+
+    <button type="submit" class="btn btn-primary">Сохранить</button>
+    <a href="{{ url_for('products.list_products') }}">Отмена</a>
+</form>
+{% endblock %}
